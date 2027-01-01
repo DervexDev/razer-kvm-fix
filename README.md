@@ -10,6 +10,8 @@ Synapse puts the dock and the mouse in *driver mode*. In that mode Synapse handl
 
 The helper waits for the dock to connect to the Mac, then sets the dock and the mouse to normal mode. Synapse turns driver mode back on when you return to the PC, so nothing changes there.
 
+After a switch, the dock may also light up on the Mac even though you turned its light off in Synapse. If the brightness saved on the dock is 0, the helper turns the light off again during the first minute after the dock connects. If you use the dock's light, the helper leaves it alone.
+
 ## Requirements
 
 - A Mac and a Razer Mouse Dock Pro (USB ID `1532:00a4`)
@@ -28,23 +30,25 @@ cd razer-kvm-fix
 ./install.sh
 ```
 
-It does not need `sudo`. The installer prints the modes before and after. If you have this problem, you should see something like:
+It does not need `sudo`. The installer prints the modes and the dock's light before and after. If you have this problem, you should see something like:
 
 ```
 Before:
 dock:  DRIVER mode (onboard bindings ignored)
 mouse: DRIVER mode (onboard bindings ignored)
+light: off
 
 After:
 dock:  normal mode (onboard bindings work)
 mouse: normal mode (onboard bindings work)
+light: off
 ```
 
 You can delete the cloned folder afterwards, but keep it if you want `uninstall.sh` at hand.
 
 ## Troubleshooting
 
-Show the current modes without changing anything:
+Show the current modes and the dock's light without changing anything:
 
 ```sh
 ~/Library/Application\ Support/razer-kvm-fix/razer-kvm-fix status
@@ -71,7 +75,7 @@ This removes the helper, its login item and its log.
 ## Limitations
 
 - Do not use it together with Synapse for Mac. Synapse needs driver mode, and this helper turns it off.
-- It only reads the mode and sets it to normal. It does not change bindings, profiles, lighting or firmware.
+- It only sets the mode to normal and, if the dock's saved brightness is 0, turns the dock's light off. It does not change bindings, profiles, firmware or the lighting settings saved on the dock.
 
 ## Credits
 
